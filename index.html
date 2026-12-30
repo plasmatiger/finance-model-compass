@@ -1,0 +1,72 @@
+<!doctype html>
+  <html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payables Control Check | IRAME</title>
+<style>
+:root { color-scheme: light; --ink:#20312e; --muted:#64746e; --line:#dce4df; --accent:#17645b; --paper:#f4f5ef; --warm:#e9f2e9; }
+  * { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,sans-serif; }
+a { color:inherit; } button, input { font:inherit; } button, a { -webkit-tap-highlight-color:transparent; }
+.top { padding:20px 6vw; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:#fff; }
+.brand { font-weight:800; letter-spacing:.12em; text-decoration:none; } .brand span { color:var(--accent); }
+.top small { color:var(--muted); font-weight:600; }
+.hero { max-width:1180px; margin:auto; padding:58px 24px 30px; display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:end; }
+.eyebrow { color:var(--accent); font-size:.78rem; letter-spacing:.15em; text-transform:uppercase; font-weight:800; margin:0 0 12px; }
+h1 { font:600 clamp(2.4rem,5vw,4.4rem)/1.04 Georgia,serif; letter-spacing:-.04em; margin:0; max-width:750px; }
+.hero p:not(.eyebrow) { color:var(--muted); max-width:620px; font-size:1.05rem; }
+.intro { border-left:3px solid #b9d4bd; padding:4px 0 4px 20px; color:var(--muted); }
+.intro strong { color:var(--ink); display:block; margin-bottom:5px; }
+main { max-width:1180px; margin:auto; padding:0 24px 70px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr); gap:24px; align-items:start; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 36px #1a39300a; }
+  .questions { padding:28px; } .section-head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; border-bottom:1px solid var(--line); padding-bottom:16px; }
+h2 { font:600 1.65rem/1.15 Georgia,serif; margin:0; } .section-head small, .hint { color:var(--muted); }
+fieldset { border:0; border-bottom:1px solid var(--line); margin:0; padding:22px 0; min-width:0; }
+legend { padding:0; font-weight:700; } legend span { color:var(--accent); margin-right:10px; font-size:.8rem; letter-spacing:.08em; }
+.hint { margin:7px 0 14px; font-size:.9rem; } .choices { display:flex; flex-wrap:wrap; gap:8px; }
+.choice { cursor:pointer; } .choice input { position:absolute; opacity:0; } .choice span { display:block; border:1px solid #ccd9d2; border-radius:999px; padding:7px 15px; font-size:.9rem; }
+.choice input:checked + span { background:var(--accent); border-color:var(--accent); color:white; } .choice input:focus-visible + span { outline:3px solid #9ac7bd; outline-offset:2px; }
+.results { padding:28px; position:sticky; top:20px; } .count { font:600 4rem/1 Georgia,serif; color:var(--accent); margin:24px 0 4px; }
+.rule { border:0; border-top:1px solid var(--line); margin:22px 0; } .result-item { padding:15px 0; border-bottom:1px solid var(--line); }
+.result-item strong { display:block; } .result-item p { margin:6px 0 0; color:var(--muted); font-size:.92rem; }
+.badge { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#8a5a1f; font-weight:800; }
+.button { display:inline-block; border:0; border-radius:10px; padding:12px 17px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; cursor:pointer; }
+.button.secondary { background:#edf4ef; color:var(--ink); } .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+.note { color:var(--muted); font-size:.82rem; } .cta { margin-top:24px; border-radius:14px; background:var(--warm); padding:18px; }
+.cta h3 { margin:0 0 6px; font:600 1.25rem Georgia,serif; } .cta p { margin:0 0 14px; color:#53665d; font-size:.9rem; }
+footer { max-width:1180px; padding:0 24px 36px; margin:auto; color:var(--muted); font-size:.82rem; }
+@media(max-width:760px) { .hero, main { grid-template-columns:1fr; } .hero { padding-top:38px; gap:14px; } .results { position:static; } .top small { display:none; } }
+@media print { .top, .hero, .questions, .actions, .cta { display:none; } main { display:block; padding:0; } .results { position:static; box-shadow:none; border:0; } body { background:white; } }
+</style></head>
+  <body>
+  <header class="top"><a class="brand" href="https://irame.ai">IRAME<span> / </span>TOOLS</a><small>FINANCE CONTROLS · PAYABLES</small></header>
+  <section class="hero"><div><p class="eyebrow">A two-minute self-check</p><h1>Where could a payment slip through?</h1><p>Map a few everyday controls in your invoice-to-payment process. Get a short list of areas to review, based on your answers.</p></div><div class="intro"><strong>Start with your current process</strong>No files, amounts or names needed. This check runs in your browser and is not an audit or a compliance certification.</div></section>
+<main><section class="panel questions"><div class="section-head"><h2>Walk through your process</h2><small>5 questions</small></div><form id="check">
+  <fieldset><legend><span>01</span> Are invoices matched to an approved purchase order and evidence of receipt before payment?</legend><p class="hint">Think about quantity, price and receipt, including any exceptions.</p><div class="choices"><label class="choice"><input type="radio" name="q0" value="yes"><span>Yes, consistently</span></label><label class="choice"><input type="radio" name="q0" value="partly"><span>Partly</span></label><label class="choice"><input type="radio" name="q0" value="no"><span>Not yet</span></label></div></fieldset>
+  <fieldset><legend><span>02</span> Do you check for duplicate invoices before posting or payment?</legend><p class="hint">Consider variations in supplier, invoice number, date and amount.</p><div class="choices"><label class="choice"><input type="radio" name="q1" value="yes"><span>Yes, consistently</span></label><label class="choice"><input type="radio" name="q1" value="partly"><span>Partly</span></label><label class="choice"><input type="radio" name="q1" value="no"><span>Not yet</span></label></div></fieldset>
+  <fieldset><legend><span>03</span> Are supplier bank-detail changes independently verified?</legend><p class="hint">Verification should use a trusted channel, not only the request itself.</p><div class="choices"><label class="choice"><input type="radio" name="q2" value="yes"><span>Yes, consistently</span></label><label class="choice"><input type="radio" name="q2" value="partly"><span>Partly</span></label><label class="choice"><input type="radio" name="q2" value="no"><span>Not yet</span></label></div></fieldset>
+  <fieldset><legend><span>04</span> Are approvals and payment release separated and checked against limits?</legend><p class="hint">Consider who can create, approve and release a payment.</p><div class="choices"><label class="choice"><input type="radio" name="q3" value="yes"><span>Yes, consistently</span></label><label class="choice"><input type="radio" name="q3" value="partly"><span>Partly</span></label><label class="choice"><input type="radio" name="q3" value="no"><span>Not yet</span></label></div></fieldset>
+  <fieldset><legend><span>05</span> Are exceptions assigned, resolved and supported by retained evidence?</legend><p class="hint">Include overrides, aging items and the reason for resolution.</p><div class="choices"><label class="choice"><input type="radio" name="q4" value="yes"><span>Yes, consistently</span></label><label class="choice"><input type="radio" name="q4" value="partly"><span>Partly</span></label><label class="choice"><input type="radio" name="q4" value="no"><span>Not yet</span></label></div></fieldset>
+  <div class="actions"><button class="button secondary" type="reset">Start over</button></div></form><noscript><p>Enable JavaScript to see your results. No answers are sent by this page.</p></noscript></section>
+  <aside class="panel results"><p class="eyebrow">Your review outline</p><h2>What to look at next</h2><div id="report" aria-live="polite"><p class="count">0 / 5</p><p>Answer all five questions to see your outline.</p></div><div id="after" hidden><p class="note">Based only on your selections. Review the design and operating evidence with your team; this is not an audit opinion.</p><div class="actions"><button class="button secondary" id="print" type="button">Print or save outline</button></div><div class="cta"><h3>Want to go deeper?</h3><p>Discuss a process with the IRAME team. The link opens a separate contact page; your answers are not sent automatically.</p><a class="button" href="https://irame.ai/contact" target="_blank" rel="noopener">Talk to IRAME ↗</a></div></div></aside></main>
+  <footer>Designed as a starting point for finance and internal audit teams. Your selections stay in this browser and reset on reload.</footer>
+  <script>
+  const controls = [
+{ title:"Three-way matching", next:"Compare invoice, purchase order and receipt before release. Route mismatches to a named owner and document overrides." },
+  { title:"Duplicate invoices", next:"Check supplier, invoice reference, date and amount across the relevant population; review near-matches before payment." },
+{ title:"Bank-detail changes", next:"Verify changes through a trusted independent channel and retain evidence of both the request and verification." },
+{ title:"Approvals and separation", next:"Review approval limits and conflicts between setup, approval and release. Test overrides as well as the normal path." },
+{ title:"Exception follow-through", next:"Assign owners and due dates, track aging, and retain evidence of investigation and resolution." }
+];
+const form = document.getElementById("check"), report = document.getElementById("report"), after = document.getElementById("after");
+function update() {
+  const answers = controls.map((_, i) => form.elements["q" + i].value);
+  const done = answers.filter(Boolean).length;
+  if (done < controls.length) { after.hidden = true; report.innerHTML = `<p class="count">${done} / 5</p><p>Answer all five questions to see your outline.</p>`; return; }
+  const gaps = controls.map((c, i) => ({...c, answer:answers[i]})).filter(c => c.answer !== "yes").sort((a, b) => (a.answer === "no" ? 0 : 1) - (b.answer === "no" ? 0 : 1));
+  const intro = gaps.length ? `<p class="count">${gaps.length}</p><p>area${gaps.length === 1 ? "" : "s"} to review, based on your answers. Start with the items marked “Not yet”.</p>` : `<p class="count">0</p><p>No areas flagged by these answers. That does not verify that controls operated effectively.</p>`;
+  report.innerHTML = intro + gaps.map(c => `<div class="result-item"><span class="badge">${c.answer === "no" ? "Not yet" : "Partly"}</span><strong>${c.title}</strong><p>${c.next}</p></div>`).join("");
+  after.hidden = false;
+}
+form.addEventListener("change", update);
+form.addEventListener("reset", () => setTimeout(update, 0));
+document.getElementById("print").addEventListener("click", () => window.print());
+</script></body></html>
