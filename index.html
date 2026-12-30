@@ -45,4 +45,5 @@ result.innerHTML = `<div class="result-head"><span class="section-label">02 / Yo
 }
   ["task","level","place","memory","license"].forEach(id => document.getElementById(id).addEventListener("change", update));
   update();
+  window.addEventListener("pageshow", () => setTimeout(update, 0));
   </script></body></html>
